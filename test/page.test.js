@@ -43,6 +43,14 @@ describe("page", () => {
   });
 });
 
+describe("extension", () => {
+  it("opens an existing page in new tabs", () => {
+    const manifest = JSON.parse(readFileSync(new URL("manifest.json", SITE), "utf8"));
+    assert.equal(manifest.manifest_version, 3);
+    assert.ok(existsSync(new URL(manifest.chrome_url_overrides.newtab, SITE)));
+  });
+});
+
 describe("texts", () => {
   const used = [...html.matchAll(/data-i18n="([^"]+)"/g)].flatMap((match) => parseBindings(match[1]));
 

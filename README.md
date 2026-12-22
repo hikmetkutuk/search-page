@@ -26,6 +26,13 @@ npm test
 
 Sayfa `https://<kullanıcı-adı>.github.io/search-page/` adresinde açılır. `noindex` etiketi arama motorlarından sayfayı listelememelerini ister; adresi bilen herkes sayfayı açabilir.
 
+## Chrome'da yeni sekme sayfası yapma
+
+1. `chrome://extensions` sayfasını aç, Geliştirici modu'nu etkinleştir.
+2. "Paketlenmemiş öğe yükle" ile bu depodaki `docs` klasörünü seç.
+
+Uzantı dosyaları bu klasörden okur; klasörü taşırsan yeniden yüklemen gerekir. Tema ve dil seçimi yayındaki siteden ayrı saklanır.
+
 ## Değiştirme
 
 - Üstteki GitHub ve e-posta bağlantıları: `docs/index.html` içindeki `<nav>`
