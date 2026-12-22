@@ -1,5 +1,5 @@
 import { parseBindings, TEXTS } from "./i18n.js";
-import { LANGUAGES, load, nextOption, pickOption, save, THEMES } from "./preferences.js";
+import { browserLanguage, LANGUAGES, load, nextOption, pickOption, save, THEMES } from "./preferences.js";
 
 // Other pages on the same github.io address share this storage.
 const THEME_KEY = "search-page:theme";
@@ -29,7 +29,7 @@ function applyLanguage(language) {
 
 export function setUpTopbar() {
   applyTheme();
-  applyLanguage(pickOption(load(LANGUAGE_KEY), LANGUAGES, root.lang));
+  applyLanguage(pickOption(load(LANGUAGE_KEY), LANGUAGES, browserLanguage(navigator.languages)));
   systemDark.addEventListener("change", applyTheme);
 
   document.querySelector("#theme").addEventListener("click", () => {

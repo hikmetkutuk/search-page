@@ -192,9 +192,55 @@ input::placeholder { color: var(--muted); opacity: 1; }
 
 [type="submit"] .icon { display: none; }
 
+/* Confirmation for a pasted image. The negative margin keeps the page from moving when it opens. */
+#lens {
+  height: 4.5rem;
+  margin: .75rem 0 -5.25rem;
+}
+
+#lens img {
+  flex: none;
+  align-self: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-left: .5rem;
+  border-radius: .5rem;
+  object-fit: cover;
+}
+
+#lens p {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  padding-inline: .9rem .4rem;
+  line-height: 1.3;
+}
+
+#lens [type="button"] {
+  padding: 0 .8rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+#lens [type="button"]:hover { color: var(--ink); }
+
+/* An outer ring would run into the border of the box. */
+#lens button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 60%, var(--ink));
+  outline-offset: -6px;
+}
+
+#lens [type="submit"]:focus-visible { outline-color: var(--on-accent); }
+
 /* Phones: the icon replaces the button text, which stays available to screen readers. */
 @media (max-width: 36rem) {
   input { padding-inline: 1rem .4rem; }
+  #lens p { padding-inline: .7rem 0; font-size: .9rem; }
+  #lens [type="button"] { padding-inline: .5rem; font-size: .9rem; }
 
   [type="submit"] {
     position: relative;

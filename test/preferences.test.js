@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { load, nextOption, pickOption, save, THEMES } from "../docs/js/preferences.js";
+import { browserLanguage, load, nextOption, pickOption, save, THEMES } from "../docs/js/preferences.js";
 
 const LIGHT = "light";
 const DARK = "dark";
@@ -14,6 +14,19 @@ describe("pickOption", () => {
   it("falls back when nothing valid is saved", () => {
     assert.equal(pickOption(null, THEMES, LIGHT), LIGHT);
     assert.equal(pickOption("purple", THEMES, LIGHT), LIGHT);
+  });
+});
+
+describe("browserLanguage", () => {
+  it("takes the first language the page has", () => {
+    assert.equal(browserLanguage(["tr-TR", "en-US"]), "tr");
+    assert.equal(browserLanguage(["de-DE", "TR"]), "tr");
+    assert.equal(browserLanguage(["en-GB", "tr"]), "en");
+  });
+
+  it("uses English when the page has none of them", () => {
+    assert.equal(browserLanguage(["de-DE", "trv"]), "en");
+    assert.equal(browserLanguage([]), "en");
   });
 });
 

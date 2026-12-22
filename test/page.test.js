@@ -33,6 +33,20 @@ describe("page", () => {
     assert.match(html, /<input type="file" name="encoded_image" accept="image\/\*"/);
   });
 
+  it("lets the preview of a pasted image load", () => {
+    assert.match(html, /<meta http-equiv="Content-Security-Policy" content="[^"]*img-src [^;"]*\bblob:/);
+  });
+
+  it("has a link preview image of the declared size", () => {
+    const property = (name) => html.match(new RegExp(`<meta property="og:${name}" content="([^"]+)">`))[1];
+    const address = property("url");
+    assert.ok(property("image").startsWith(address));
+    const png = readFileSync(new URL(property("image").slice(address.length), SITE));
+    // A PNG stores its width and height at these byte offsets.
+    assert.equal(png.readUInt32BE(16), Number(property("image:width")));
+    assert.equal(png.readUInt32BE(20), Number(property("image:height")));
+  });
+
   it("links to the project and opens an email", () => {
     assert.match(html, /href="https:\/\/github\.com\/hikmetkutuk\/search-page"/);
     assert.match(html, /href="mailto:hikmetkutuk@gmail\.com"/);

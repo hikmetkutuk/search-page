@@ -1,9 +1,16 @@
 export const THEMES = ["light", "dark"];
 export const LANGUAGES = ["tr", "en"];
+const FOREIGN_LANGUAGE = "en";
 
 /** The saved value if it is still a valid option, otherwise the fallback. */
 export function pickOption(saved, options, fallback) {
   return options.includes(saved) ? saved : fallback;
+}
+
+/** The first of the browser's languages that the page has, English when it has none of them. */
+export function browserLanguage(tags) {
+  const languages = tags.map((tag) => tag.toLowerCase().split("-")[0]);
+  return languages.find((language) => LANGUAGES.includes(language)) ?? FOREIGN_LANGUAGE;
 }
 
 export function nextOption(current, options) {
