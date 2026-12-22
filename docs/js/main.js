@@ -2,6 +2,7 @@ import { createCycle } from "./cycle.js";
 import { setUpLens } from "./lens.js";
 import { colorAt, createCells, lookOffset } from "./mosaic.js";
 import { PALETTES } from "./palettes.js";
+import { setUpPomodoro } from "./pomodoro.js";
 import { MOTION_ON } from "./preferences.js";
 import { setUpShortcuts } from "./shortcuts.js";
 import { setUpTopbar } from "./topbar.js";
@@ -50,6 +51,8 @@ setUpTopbar((motion) => {
     cycle.stop();
   }
 });
+
+setUpPomodoro();
 
 field.addEventListener("input", () => {
   root.style.setProperty("--look", `${lookOffset(field.value.length)}px`);

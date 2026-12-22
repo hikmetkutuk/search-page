@@ -6,11 +6,17 @@ Google'da arama yapan bir başlangıç sayfası. Arama kutusunun üstündeki buk
 
 ![Arama kutusunun üstünde petekleri renkli bir bukalemun olan sayfa](.github/screenshot.png)
 
-**In English:** A start page that searches Google with text or a photo, under a chameleon whose honeycomb skin keeps changing color. It has light and dark themes, Turkish and English texts, `!gh`-style shortcuts to other sites, and can be loaded as a Chrome new tab extension. It is plain HTML, CSS and JavaScript with no build step or dependencies. Try it at <https://hikmetkutuk.github.io/search-page/>, or run `npm start` and open <http://localhost:8000>.
+**In English:** A start page that searches Google with text or a photo, under a chameleon whose honeycomb skin keeps changing color. It has light and dark themes, Turkish and English texts, `!gh`-style shortcuts to other sites, a pomodoro timer, and can be loaded as a Chrome new tab extension. It is plain HTML, CSS and JavaScript with no build step or dependencies. Try it at <https://hikmetkutuk.github.io/search-page/>, or run `npm start` and open <http://localhost:8000>.
 
 Sayfa düz HTML, CSS ve JavaScript'ten oluşur. Derleme adımı ve bağımlılığı yoktur.
 
 Fotoğrafla aramak için arama kutusundaki kamera düğmesiyle bir fotoğraf seç ya da kopyaladığın görseli kutuya yapıştır. Seçilen fotoğraf hemen Google Lens'e gönderilir; yapıştırılan görsel önce önizlenir ve sen onaylayınca gider. Sonuçlar Google'da açılır. Google bu yükleme adresini belgelemiyor; adres değişirse `docs/index.html` içindeki `lens` formunu güncelle.
+
+## Pomodoro
+
+Sol üstteki düğme 25 dakikalık odak süresini başlatır ve sayacı açar. Sayaçtaki düğmeler pomodoroyu bitirir, süreyi duraklatıp sürdürür ve sonraki süreye geçer. Sol üstteki düğmeye yeniden basınca sayaç gizlenir ama süre işler.
+
+Odak bitince 5 dakikalık mola, dördüncü odaktan sonra 15 dakikalık uzun mola gelir. Sayacın rengi bukalemunla birlikte değişir; pomodoro renk döngüsünü etkilemez. Yeni süre sen düğmeye basınca başlar. Ses ya da bildirim yoktur; kalan süre sekme başlığında da görünür. Açık bütün sekmeler aynı süreyi gösterir, süre sekme kapalıyken de işler.
 
 ## Arama kısayolları
 
@@ -52,7 +58,7 @@ Sayfa `https://<kullanıcı-adı>.github.io/search-page/` adresinde açılır. `
 1. `chrome://extensions` sayfasını aç, Geliştirici modu'nu etkinleştir.
 2. "Paketlenmemiş öğe yükle" ile bu depodaki `docs` klasörünü seç.
 
-Uzantı dosyaları bu klasörden okur; klasörü taşırsan yeniden yüklemen gerekir. Tema, dil ve animasyon seçimi yayındaki siteden ayrı saklanır.
+Uzantı dosyaları bu klasörden okur; klasörü taşırsan yeniden yüklemen gerekir. Tema, dil ve animasyon seçimi ile pomodoro yayındaki siteden ayrı saklanır.
 
 ## Değiştirme
 
@@ -62,6 +68,7 @@ Uzantı dosyaları bu klasörden okur; klasörü taşırsan yeniden yüklemen ge
 - Bukalemunun renkleri: `docs/js/palettes.js`
 - Sayfanın açık ve koyu tema renkleri: `docs/css/style.css` dosyasının başındaki değişkenler
 - Arama kısayolları: `docs/js/shortcuts.js` ve `docs/index.html` içindeki `shortcuts` listesi
+- Pomodoro süreleri: `docs/js/pomodoro.js` içindeki `PHASE_MS`
 - Renklerin değişme süresi: `docs/js/cycle.js` içindeki `CYCLE_MS`
 
 ## Lisans

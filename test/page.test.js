@@ -96,6 +96,21 @@ describe("shortcuts", () => {
   });
 });
 
+describe("pomodoro", () => {
+  it("names the run button after what a click does", () => {
+    const button = html.match(/<button id="pomodoro-run"([^>]*)>(.*?)<\/button>/s);
+    assert.doesNotMatch(button[1], /aria-label|title/, "a name of its own would hide the state");
+    assert.match(button[2], /<span class="hold" [^>]*data-i18n="title:pomodoroPause">\s*<span [^>]*data-i18n="text:pomodoroPause"/);
+    assert.match(button[2], /<span class="go" [^>]*data-i18n="title:pomodoroStart">\s*<span [^>]*data-i18n="text:pomodoroStart"/);
+  });
+
+  it("uses native elements instead of roles", () => {
+    assert.match(html, /<fieldset id="pomodoro-card" aria-label=/);
+    assert.match(html, /<output class="phase">/);
+    assert.doesNotMatch(html, /role="(?:group|status|img)"/);
+  });
+});
+
 describe("texts", () => {
   const used = [...html.matchAll(/data-i18n="([^"]+)"/g)].flatMap((match) => parseBindings(match[1]));
 
