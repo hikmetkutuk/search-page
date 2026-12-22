@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { parseBindings, TEXTS } from "../docs/js/i18n.js";
 import { PALETTES } from "../docs/js/palettes.js";
 
 const SITE = new URL("../docs/", import.meta.url);
@@ -26,14 +27,32 @@ describe("page", () => {
     assert.match(html, /<input [^>]*name="q"/);
   });
 
+  it("links to the project and opens an email", () => {
+    assert.match(html, /href="https:\/\/github\.com\/hikmetkutuk\/search-page"/);
+    assert.match(html, /href="mailto:hikmetkutuk@gmail\.com"/);
+  });
+
   it("loads only existing files through relative paths", () => {
     // GitHub Pages serves the site under /<repo>/, so a leading slash would break it.
-    const paths = [...html.matchAll(/(?:src|href)="(?!https:|#)([^"]+)"/g)].map((match) => match[1]);
+    const paths = [...html.matchAll(/(?:src|href)="(?!https:|mailto:|#)([^"]+)"/g)].map((match) => match[1]);
     assert.equal(paths.length, 3);
     for (const path of paths) {
       assert.ok(!path.startsWith("/"), path);
       assert.ok(existsSync(new URL(path, SITE)), path);
     }
+  });
+});
+
+describe("texts", () => {
+  const used = [...html.matchAll(/data-i18n="([^"]+)"/g)].flatMap((match) => parseBindings(match[1]));
+
+  it("have the same keys in both languages", () => {
+    assert.deepEqual(Object.keys(TEXTS.en), Object.keys(TEXTS.tr));
+  });
+
+  it("are exactly the ones the page uses", () => {
+    const keys = new Set(used.map(({ key }) => key));
+    assert.deepEqual(keys, new Set(Object.keys(TEXTS.tr)));
   });
 });
 

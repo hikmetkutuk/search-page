@@ -1,5 +1,6 @@
 import { colorAt, createCells, lookOffset } from "./mosaic.js";
 import { PALETTES } from "./palettes.js";
+import { setUpTopbar } from "./topbar.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const FILLED_CLASS = "filled";
@@ -17,6 +18,8 @@ function renderCell({ points, delay, position }) {
   element.style.setProperty("--delay", `${delay}ms`);
   return { element, position };
 }
+
+setUpTopbar();
 
 const cells = createCells().map(renderCell);
 document.querySelector("#cells").append(...cells.map((cell) => cell.element));

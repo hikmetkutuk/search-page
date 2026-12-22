@@ -3,18 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arama</title>
-  <meta name="description" content="Google'da arama yapan başlangıç sayfası">
+  <title data-i18n="text:title">Arama</title>
+  <meta name="description" content="Google'da arama yapan başlangıç sayfası" data-i18n="content:description">
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/main.js"></script>
+  <script type="module" blocking="render" src="js/main.js"></script>
 </head>
 <body>
-  <nav aria-label="Bağlantılar">
-    <a href="https://github.com">GitHub</a>
-    <a href="https://mail.google.com">Gmail</a>
+  <nav aria-label="Üst menü" data-i18n="aria-label:menu">
+    <a class="hex" href="https://github.com/hikmetkutuk/search-page" target="_blank" rel="noopener"
+       aria-label="GitHub'da proje sayfası" title="GitHub'da proje sayfası" data-i18n="aria-label:github title:github">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+    </a>
+    <a class="hex" href="mailto:hikmetkutuk@gmail.com"
+       aria-label="Bize e-posta gönder" title="Bize e-posta gönder" data-i18n="aria-label:mail title:mail">
+      <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>
+    </a>
+    <button id="theme" class="hex" type="button"
+            aria-label="Açık / koyu temayı değiştir" title="Açık / koyu temayı değiştir" data-i18n="aria-label:theme title:theme">
+      <svg class="icon line moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 1 1 10 3.5 7 7 0 0 0 20.5 14Z"/></svg>
+      <svg class="icon line sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+    </button>
+    <button id="language" type="button"
+            aria-label="TR / EN: İngilizceye geç" title="TR / EN: İngilizceye geç" data-i18n="aria-label:language title:language">
+      <span class="hex" data-language="tr">TR</span>
+      <span class="hex" data-language="en">EN</span>
+    </button>
   </nav>
 
   <main>
@@ -52,8 +68,12 @@
 
     <form action="https://www.google.com/search" method="get" role="search">
       <input type="text" name="q" placeholder="Ne arıyorsun?" aria-label="Google'da ara"
-             autocomplete="off" required autofocus>
-      <button type="submit">Google'da ara</button>
+             autocomplete="off" required autofocus
+             data-i18n="placeholder:placeholder aria-label:search">
+      <button type="submit">
+        <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg>
+        <span data-i18n="text:search">Google'da ara</span>
+      </button>
     </form>
   </main>
 </body>

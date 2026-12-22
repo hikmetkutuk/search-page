@@ -1,6 +1,6 @@
 # search-page
 
-Google'da arama yapan bir başlangıç sayfası. Arama kutusunun üstündeki bukalemunun petekleri renkle dolar; renk paleti 11 saniyede bir değişir. Düzeni [openSUSE arama sayfasından](https://opensuse.github.io/searchPage/) esinlendi, çizimi özgündür.
+Google'da arama yapan bir başlangıç sayfası. Arama kutusunun üstündeki bukalemunun petekleri renkle dolar; renk paleti 11 saniyede bir değişir. Üst bardan açık/koyu tema ve Türkçe/İngilizce seçilir; tarayıcı seçimi hatırlar. Düzeni [openSUSE arama sayfasından](https://opensuse.github.io/searchPage/) esinlendi, çizimi özgündür.
 
 Sayfa düz HTML, CSS ve JavaScript'ten oluşur. Derleme adımı ve bağımlılığı yoktur.
 
@@ -28,7 +28,8 @@ Sayfa `https://<kullanıcı-adı>.github.io/search-page/` adresinde açılır. `
 
 ## Değiştirme
 
-- Üstteki bağlantılar: `docs/index.html` içindeki `<nav>`
+- Üstteki GitHub ve e-posta bağlantıları: `docs/index.html` içindeki `<nav>`
+- Türkçe ve İngilizce metinler: `docs/js/i18n.js` (Türkçe metinler `docs/index.html` içinde de var)
 - Bukalemunun renkleri: `docs/js/palettes.js`
 - Sayfanın açık ve koyu tema renkleri: `docs/css/style.css` dosyasının başındaki değişkenler
 - Renklerin değişme süresi: `docs/js/main.js` içindeki `CYCLE_MS`
