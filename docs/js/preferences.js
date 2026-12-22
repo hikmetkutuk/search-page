@@ -1,4 +1,7 @@
 export const THEMES = ["light", "dark"];
+export const MOTION_ON = "on";
+export const MOTION_OFF = "off";
+export const MOTIONS = [MOTION_ON, MOTION_OFF];
 export const LANGUAGES = ["tr", "en"];
 const FOREIGN_LANGUAGE = "en";
 

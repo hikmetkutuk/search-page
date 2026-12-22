@@ -2,11 +2,18 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { parseBindings, TEXTS } from "../docs/js/i18n.js";
+import { SHORTCUTS } from "../docs/js/shortcuts.js";
 import { PALETTES } from "../docs/js/palettes.js";
 
 const SITE = new URL("../docs/", import.meta.url);
 const html = readFileSync(new URL("index.html", SITE), "utf8");
 const MIN_CONTRAST = 4.5;
+
+/** A PNG stores its width and height at these byte offsets. */
+function pngSize(path) {
+  const png = readFileSync(new URL(path, SITE));
+  return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
+}
 
 function contrastWithWhite(hex) {
   const channels = [1, 3, 5].map((start) => {
@@ -41,10 +48,10 @@ describe("page", () => {
     const property = (name) => html.match(new RegExp(`<meta property="og:${name}" content="([^"]+)">`))[1];
     const address = property("url");
     assert.ok(property("image").startsWith(address));
-    const png = readFileSync(new URL(property("image").slice(address.length), SITE));
-    // A PNG stores its width and height at these byte offsets.
-    assert.equal(png.readUInt32BE(16), Number(property("image:width")));
-    assert.equal(png.readUInt32BE(20), Number(property("image:height")));
+    assert.deepEqual(pngSize(property("image").slice(address.length)), {
+      width: Number(property("image:width")),
+      height: Number(property("image:height")),
+    });
   });
 
   it("links to the project and opens an email", () => {
@@ -64,10 +71,28 @@ describe("page", () => {
 });
 
 describe("extension", () => {
+  const manifest = JSON.parse(readFileSync(new URL("manifest.json", SITE), "utf8"));
+
+  it("has icons of the declared sizes", () => {
+    for (const [size, path] of Object.entries(manifest.icons)) {
+      assert.deepEqual(pngSize(path), { width: Number(size), height: Number(size) }, path);
+    }
+  });
+
   it("opens an existing page in new tabs", () => {
-    const manifest = JSON.parse(readFileSync(new URL("manifest.json", SITE), "utf8"));
     assert.equal(manifest.manifest_version, 3);
     assert.ok(existsSync(new URL(manifest.chrome_url_overrides.newtab, SITE)));
+  });
+});
+
+describe("shortcuts", () => {
+  it("do not describe the search field before one is typed", () => {
+    assert.doesNotMatch(html, /aria-describedby="shortcuts"/);
+  });
+
+  it("are all listed in the hint", () => {
+    const listed = [...html.matchAll(/data-shortcut="(\w+)"><kbd>!(\w+)<\/kbd>/g)].map((match) => match.slice(1));
+    assert.deepEqual(listed, SHORTCUTS.map((name) => [name, name]));
   });
 });
 

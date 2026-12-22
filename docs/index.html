@@ -38,6 +38,11 @@
       <svg class="icon line moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 1 1 10 3.5 7 7 0 0 0 20.5 14Z"/></svg>
       <svg class="icon line sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
     </button>
+    <button id="motion" class="hex" type="button"
+            aria-label="Animasyonu durdur / sürdür" title="Animasyonu durdur / sürdür" data-i18n="aria-label:motion title:motion">
+      <svg class="icon line pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg>
+      <svg class="icon line play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+    </button>
     <button id="language" type="button"
             aria-label="TR / EN: İngilizceye geç" title="TR / EN: İngilizceye geç" data-i18n="aria-label:language title:language">
       <span class="hex" data-language="tr">TR</span>
@@ -102,6 +107,12 @@
         <span data-i18n="text:lensSend">Ara</span>
       </button>
     </form>
+    <p id="shortcuts" hidden>
+      <span data-shortcut="gh"><kbd>!gh</kbd> GitHub</span>
+      <span data-shortcut="yt"><kbd>!yt</kbd> YouTube</span>
+      <span data-shortcut="w"><kbd>!w</kbd> <span data-i18n="text:wikipedia">Vikipedi</span></span>
+      <span data-shortcut="m"><kbd>!m</kbd> <span data-i18n="text:maps">Haritalar</span></span>
+    </p>
   </main>
 </body>
 </html>

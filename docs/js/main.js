@@ -1,12 +1,13 @@
+import { createCycle } from "./cycle.js";
 import { setUpLens } from "./lens.js";
 import { colorAt, createCells, lookOffset } from "./mosaic.js";
 import { PALETTES } from "./palettes.js";
+import { MOTION_ON } from "./preferences.js";
+import { setUpShortcuts } from "./shortcuts.js";
 import { setUpTopbar } from "./topbar.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const FILLED_CLASS = "filled";
-const EMPTY_MS = 1200;
-const CYCLE_MS = 11000;
 
 const root = document.documentElement;
 const chameleon = document.querySelector(".chameleon");
@@ -20,8 +21,8 @@ function renderCell({ points, delay, position }) {
   return { element, position };
 }
 
-setUpTopbar();
 setUpLens(field);
+setUpShortcuts(field, (address) => globalThis.location.assign(address));
 
 const cells = createCells().map(renderCell);
 document.querySelector("#cells").append(...cells.map((cell) => cell.element));
@@ -36,21 +37,19 @@ function fill({ accent, colors }) {
   chameleon.classList.add(FILLED_CLASS);
 }
 
-function startCycle() {
-  let index = 0;
-  setTimeout(() => fill(PALETTES[index]), EMPTY_MS);
-  setInterval(() => {
-    index = (index + 1) % PALETTES.length;
-    chameleon.classList.remove(FILLED_CLASS);
-    setTimeout(() => fill(PALETTES[index]), EMPTY_MS);
-  }, CYCLE_MS);
-}
+const cycle = createCycle({
+  palettes: PALETTES,
+  empty: () => chameleon.classList.remove(FILLED_CLASS),
+  fill,
+});
 
-if (globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  fill(PALETTES[0]);
-} else {
-  startCycle();
-}
+setUpTopbar((motion) => {
+  if (motion === MOTION_ON) {
+    cycle.start();
+  } else {
+    cycle.stop();
+  }
+});
 
 field.addEventListener("input", () => {
   root.style.setProperty("--look", `${lookOffset(field.value.length)}px`);

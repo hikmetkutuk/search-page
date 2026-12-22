@@ -91,7 +91,9 @@ nav button {
 .icon { width: 1.25rem; height: 1.25rem; }
 .line { fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-theme="dark"] .moon,
-:root:not([data-theme="dark"]) .sun { display: none; }
+:root:not([data-theme="dark"]) .sun,
+:root[data-motion="off"] .pause,
+:root:not([data-motion="off"]) .play { display: none; }
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
@@ -236,6 +238,27 @@ input::placeholder { color: var(--muted); opacity: 1; }
 
 #lens [type="submit"]:focus-visible { outline-color: var(--on-accent); }
 
+/* Shown while typing a "!" shortcut. Like #lens, it takes no space, so the page does not move. */
+#shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1.1rem;
+  height: 3.5rem;
+  margin: .75rem 0 -4.25rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+#shortcuts[hidden],
+#lens:not([hidden]) ~ #shortcuts { display: none; }
+
+#shortcuts kbd { font: inherit; font-weight: 600; color: var(--ink); }
+
+#shortcuts .active,
+#shortcuts .active kbd { color: color-mix(in srgb, var(--accent) 60%, var(--ink)); }
+#shortcuts .active { text-decoration: underline; text-underline-offset: .3em; }
+
 /* Phones: the icon replaces the button text, which stays available to screen readers. */
 @media (max-width: 36rem) {
   input { padding-inline: 1rem .4rem; }
@@ -261,6 +284,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, .hex::before, .hex::after, .filled .cell, .filled .tone { animation: none; transition: none; }
-}
+/* Off by the top bar button or, until it is used, by the system's reduced motion setting. */
+:root[data-motion="off"] *,
+:root[data-motion="off"] .hex::before,
+:root[data-motion="off"] .hex::after { animation: none; transition: none; }
