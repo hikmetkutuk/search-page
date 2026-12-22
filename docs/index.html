@@ -6,6 +6,8 @@
   <title data-i18n="text:title">Arama</title>
   <meta name="description" content="Google'da arama yapan başlangıç sayfası" data-i18n="content:description">
   <meta name="robots" content="noindex">
+  <!-- Google Lens answers 403 to uploads that name another site as their origin; this leaves the origin out. -->
+  <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -70,10 +72,17 @@
       <input type="text" name="q" placeholder="Ne arıyorsun?" aria-label="Google'da ara"
              autocomplete="off" required autofocus
              data-i18n="placeholder:placeholder aria-label:search">
+      <button id="photo" class="hex" type="button"
+              aria-label="Fotoğrafla ara (Google Lens)" title="Fotoğrafla ara (Google Lens)" data-i18n="aria-label:lens title:lens">
+        <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5 9.5 4h5L16 6.5h3.5a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.8"/></svg>
+      </button>
       <button type="submit">
         <svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg>
         <span data-i18n="text:search">Google'da ara</span>
       </button>
+    </form>
+    <form id="lens" action="https://lens.google.com/v3/upload" method="post" enctype="multipart/form-data" hidden>
+      <input type="file" name="encoded_image" accept="image/*" aria-label="Fotoğrafla ara (Google Lens)" data-i18n="aria-label:lens">
     </form>
   </main>
 </body>

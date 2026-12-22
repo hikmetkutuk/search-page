@@ -9,6 +9,7 @@ export const TEXTS = {
     language: "TR / EN: İngilizceye geç",
     placeholder: "Ne arıyorsun?",
     search: "Google'da ara",
+    lens: "Fotoğrafla ara (Google Lens)",
   },
   en: {
     title: "Search",
@@ -20,6 +21,7 @@ export const TEXTS = {
     language: "TR / EN: switch to Turkish",
     placeholder: "What are you looking for?",
     search: "Search Google",
+    lens: "Search with a photo (Google Lens)",
   },
 };
 

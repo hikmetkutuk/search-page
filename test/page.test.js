@@ -27,6 +27,12 @@ describe("page", () => {
     assert.match(html, /<input [^>]*name="q"/);
   });
 
+  it("sends photos to Google Lens", () => {
+    assert.match(html, /<form id="lens" action="https:\/\/lens\.google\.com\/[^"]+" method="post" enctype="multipart\/form-data"/);
+    assert.match(html, /<meta name="referrer" content="no-referrer">/);
+    assert.match(html, /<input type="file" name="encoded_image" accept="image\/\*"/);
+  });
+
   it("links to the project and opens an email", () => {
     assert.match(html, /href="https:\/\/github\.com\/hikmetkutuk\/search-page"/);
     assert.match(html, /href="mailto:hikmetkutuk@gmail\.com"/);

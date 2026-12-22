@@ -16,6 +16,7 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
+[hidden] { display: none; }
 
 body {
   min-height: 100vh;
@@ -151,7 +152,28 @@ input {
 input:focus-visible { outline: none; }
 input::placeholder { color: var(--muted); opacity: 1; }
 
-form button {
+/* A honeycomb cell like the top bar's, in the color of the current palette. */
+#photo {
+  flex: none;
+  align-self: center;
+  width: 2.25rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, var(--accent) 60%, var(--ink));
+  cursor: pointer;
+}
+
+/* Changes color at the same pace as the search button next to it. */
+#photo,
+#photo::before,
+#photo::after { transition-duration: 1.5s; }
+
+#photo::before { background: color-mix(in srgb, var(--accent) 60%, var(--ink)); }
+#photo::after { background: color-mix(in srgb, var(--accent) 14%, var(--field)); }
+
+[type="submit"] {
   margin: .3rem;
   padding: 0 1.4rem;
   border: 0;
@@ -165,15 +187,16 @@ form button {
   transition: background-color 1.5s;
 }
 
-form button:hover { filter: brightness(.88); }
+#photo:hover,
+[type="submit"]:hover { filter: brightness(.88); }
 
-form .icon { display: none; }
+[type="submit"] .icon { display: none; }
 
 /* Phones: the icon replaces the button text, which stays available to screen readers. */
 @media (max-width: 36rem) {
   input { padding-inline: 1rem .4rem; }
 
-  form button {
+  [type="submit"] {
     position: relative;
     display: grid;
     place-items: center;
@@ -181,9 +204,9 @@ form .icon { display: none; }
     padding: 0;
   }
 
-  form .icon { display: block; }
+  [type="submit"] .icon { display: block; }
 
-  form button span {
+  [type="submit"] span {
     position: absolute;
     width: 1px;
     height: 1px;

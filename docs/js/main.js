@@ -1,3 +1,4 @@
+import { setUpLens } from "./lens.js";
 import { colorAt, createCells, lookOffset } from "./mosaic.js";
 import { PALETTES } from "./palettes.js";
 import { setUpTopbar } from "./topbar.js";
@@ -20,6 +21,7 @@ function renderCell({ points, delay, position }) {
 }
 
 setUpTopbar();
+setUpLens(field);
 
 const cells = createCells().map(renderCell);
 document.querySelector("#cells").append(...cells.map((cell) => cell.element));

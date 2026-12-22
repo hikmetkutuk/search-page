@@ -4,6 +4,8 @@ Google'da arama yapan bir başlangıç sayfası. Arama kutusunun üstündeki buk
 
 Sayfa düz HTML, CSS ve JavaScript'ten oluşur. Derleme adımı ve bağımlılığı yoktur.
 
+Fotoğrafla aramak için arama kutusundaki kamera düğmesiyle bir fotoğraf seç ya da kopyaladığın görseli kutuya yapıştır. Fotoğraf hemen Google Lens'e gönderilir, sonuçlar Google'da açılır. Google bu yükleme adresini belgelemiyor; adres değişirse `docs/index.html` içindeki `lens` formunu güncelle.
+
 ## Yerelde çalıştırma
 
 ```sh
